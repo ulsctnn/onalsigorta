@@ -47,11 +47,8 @@ export default function Navbar() {
               className="object-contain"
             />
           </div>
-          <span
-            className="text-xl tracking-wide text-white group-hover:text-gold-light transition-colors duration-300"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontWeight: 600, fontStyle: "italic" }}
-          >
-            Önal <span className="text-gold not-italic font-bold">Sigorta</span>
+          <span className="text-xl font-black tracking-tight text-white group-hover:text-gold-light transition-colors duration-300">
+            Önal <span className="text-gold">Sigorta</span>
           </span>
         </Link>
 
@@ -138,20 +135,6 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: links.length * 0.06 }}
-                className="mt-2"
-              >
-                <ShinyButton
-                  href="/iletisim"
-                  onClick={() => setOpen(false)}
-                  className="block text-center px-5 py-3 text-sm"
-                >
-                  Ücretsiz Teklif Al
-                </ShinyButton>
-              </motion.div>
             </div>
           </motion.nav>
         )}

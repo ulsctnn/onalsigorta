@@ -22,11 +22,8 @@ export default function Footer() {
               <div className="relative w-9 h-9 flex-shrink-0">
                 <Image src="/logo.png" alt="Önal Sigorta Logo" fill className="object-contain" />
               </div>
-              <span
-                className="font-semibold text-lg text-white italic"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-              >
-                Önal <span className="text-gold not-italic font-bold">Sigorta</span>
+              <span className="text-lg font-black tracking-tight text-white group-hover:text-gold-light transition-colors duration-300">
+                Önal <span className="text-gold">Sigorta</span>
               </span>
             </Link>
             <p className="text-white/40 text-sm leading-relaxed mb-5">

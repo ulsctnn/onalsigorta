@@ -120,20 +120,6 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center pt-1.5"
-          >
-            <div className="w-1 h-2 rounded-full bg-gold/60" />
-          </motion.div>
-        </motion.div>
       </section>
 
       {/* ── Stats ── */}
@@ -247,7 +233,7 @@ export default function HomePage() {
               1975&apos;ten bu yana Elazığ&apos;da hizmet veren Önal Sigorta, bağımsız acente yapısıyla Türkiye&apos;nin 81 iline ulaşmaktadır. Nuri Önal&apos;ın kurduğu bu köklü acentede, sektördeki onlarca şirketi değerlendirerek size en doğru ve uygun fiyatlı poliçeyi sunuyoruz.
             </motion.p>
             <motion.div variants={fadeUp}>
-              <ShinyButton href="/iletisim" className="px-8 py-4 text-sm">
+              <ShinyButton href="/iletisim" className="px-8 py-4 text-sm" filled>
                 Hemen Teklif Alın →
               </ShinyButton>
             </motion.div>
@@ -301,7 +287,7 @@ export default function HomePage() {
                 Uzman danışmanlarımız Elazığ ve Türkiye&apos;nin her yerinden müşterimize en uygun sigorta çözümünü bulmaya hazır.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <ShinyButton href="/iletisim" className="px-10 py-4 text-base">
+                <ShinyButton href="/iletisim" className="px-10 py-4 text-base" filled>
                   Bize Ulaşın →
                 </ShinyButton>
                 <a href="tel:+904242181261" className="btn-ghost inline-block px-10 py-4 rounded-full text-base">

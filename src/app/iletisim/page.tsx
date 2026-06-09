@@ -272,7 +272,7 @@ export default function IletisimPage() {
                 </motion.div>
 
                 <motion.div variants={fadeUp} className="pt-2">
-                  <ShinyButton type="submit" disabled={loading} className="w-full py-4 text-sm font-bold">
+                  <ShinyButton type="submit" disabled={loading} className="w-full py-4 text-sm font-bold" filled>
                     {loading ? "Gönderiliyor…" : "Gönder →"}
                   </ShinyButton>
                   {error && (

@@ -187,7 +187,7 @@ export default function HakkimizdaPage() {
             Nuri Önal&apos;ın 1975&apos;te kurduğu bu köklü acenteyle sigorta ihtiyaçlarınızı güvenle çözün.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <ShinyButton href="/iletisim" className="px-10 py-4 text-sm">
+            <ShinyButton href="/iletisim" className="px-10 py-4 text-sm" filled>
               İletişime Geçin →
             </ShinyButton>
             <Link href="/hizmetler" className="btn-ghost inline-block px-10 py-4 rounded-full text-sm">

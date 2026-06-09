@@ -117,7 +117,7 @@ export default function ServiceDetailPage({
                 <strong className="text-gold">{service.title}</strong> için size özel teklif almak ücretsiz ve bağlayıcı değildir.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <ShinyButton href="/iletisim" className="px-6 py-3 text-sm">
+                <ShinyButton href="/iletisim" className="px-6 py-3 text-sm" filled>
                   Teklif Al →
                 </ShinyButton>
                 <a
