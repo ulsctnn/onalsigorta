@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { fadeUp, stagger } from "@/lib/animations";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 import { services } from "@/lib/services";
 
 export default function HizmetlerPage() {
@@ -56,8 +57,8 @@ export default function HizmetlerPage() {
                   className="group block glass rounded-2xl p-7 hover:border-[#C9A84C]/25 transition-all duration-500 cursor-pointer h-full"
                 >
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 glass-gold rounded-xl flex items-center justify-center text-gold font-mono text-lg flex-shrink-0 group-hover:shadow-[0_0_20px_rgba(201,168,76,0.2)] transition-shadow duration-300">
-                      {s.icon}
+                    <div className="w-10 h-10 glass-gold rounded-xl flex items-center justify-center flex-shrink-0 group-hover:shadow-[0_0_20px_rgba(201,168,76,0.2)] transition-shadow duration-300">
+                      <s.icon size={18} className="text-gold" strokeWidth={1.5} />
                     </div>
                     <h2 className="text-base font-bold text-white group-hover:text-gold-light transition-colors duration-300">
                       {s.title}
@@ -94,9 +95,9 @@ export default function HizmetlerPage() {
           <p className="text-white/50 text-sm mb-10 max-w-lg mx-auto leading-relaxed">
             Uzman danışmanlarımız ihtiyaçlarınızı dinleyerek en uygun poliçeyi hazırlar.
           </p>
-          <Link href="/iletisim" className="btn-gold inline-block px-10 py-4 rounded-full text-sm">
+          <ShinyButton href="/iletisim" className="px-10 py-4 text-sm">
             Ücretsiz Teklif Al →
-          </Link>
+          </ShinyButton>
         </motion.div>
       </section>
     </>

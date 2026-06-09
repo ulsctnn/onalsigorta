@@ -1,6 +1,19 @@
+import {
+  Car,
+  Shield,
+  HeartPulse,
+  Plane,
+  House,
+  Landmark,
+  HardHat,
+  Truck,
+  Umbrella,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
 export interface Service {
   slug: string;
-  icon: string;
+  icon: LucideIcon;
   title: string;
   shortDesc: string;
   description: string;
@@ -11,7 +24,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "trafik-sigortasi",
-    icon: "◉",
+    icon: Car,
     title: "Trafik Sigortası",
     shortDesc: "Zorunlu Mali Sorumluluk Sigortası ile üçüncü şahıslara verdiğiniz zararlar güvence altında.",
     description:
@@ -29,7 +42,7 @@ export const services: Service[] = [
   },
   {
     slug: "kasko",
-    icon: "◈",
+    icon: Shield,
     title: "Kasko",
     shortDesc: "Aracınızı kaza, hırsızlık, yangın ve doğal afetlere karşı kapsamlı güvenceye alın.",
     description:
@@ -47,7 +60,7 @@ export const services: Service[] = [
   },
   {
     slug: "tamamlayici-saglik-sigortasi",
-    icon: "◈",
+    icon: HeartPulse,
     title: "Tamamlayıcı Sağlık Sigortası",
     shortDesc: "SGK güvencenizi özel sağlık hizmetleriyle tamamlayın.",
     description:
@@ -65,7 +78,7 @@ export const services: Service[] = [
   },
   {
     slug: "yurtdisi-seyahat-sigortasi",
-    icon: "◉",
+    icon: Plane,
     title: "Yurtdışı Seyahat Sigortası",
     shortDesc: "Yurt dışı seyahatlerinizde sağlık, bagaj ve uçuş güvencesiyle özgürce seyahat edin.",
     description:
@@ -83,7 +96,7 @@ export const services: Service[] = [
   },
   {
     slug: "konut-sigortasi",
-    icon: "◧",
+    icon: House,
     title: "Konut Sigortası",
     shortDesc: "Evinizi ve eşyalarınızı yangın, su baskını, hırsızlık ve depreme karşı güvenceye alın.",
     description:
@@ -101,7 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: "dask",
-    icon: "◧",
+    icon: Landmark,
     title: "DASK",
     shortDesc: "Zorunlu Deprem Sigortası ile depremin yarattığı yapı hasarlarına karşı güvende olun.",
     description:
@@ -119,7 +132,7 @@ export const services: Service[] = [
   },
   {
     slug: "insaat-sigortasi",
-    icon: "◈",
+    icon: HardHat,
     title: "İnşaat Sigortası",
     shortDesc: "İnşaat sürecindeki yapı, makine ve üçüncü şahıs risklerini tek poliçeyle güvenceye alın.",
     description:
@@ -137,7 +150,7 @@ export const services: Service[] = [
   },
   {
     slug: "nakliyat-sigortasi",
-    icon: "◉",
+    icon: Truck,
     title: "Nakliyat Sigortası",
     shortDesc: "Mallarınızı taşıma sürecinde hasar, kayıp ve gecikmelerden kaynaklanan risklere karşı koruyun.",
     description:
@@ -155,7 +168,7 @@ export const services: Service[] = [
   },
   {
     slug: "all-risk-sigorta",
-    icon: "◧",
+    icon: Umbrella,
     title: "ALL RISK Sigorta",
     shortDesc: "İşletmenizi ve varlıklarınızı geniş kapsamlı All Risk güvencesiyle tüm risklere karşı koruyun.",
     description:

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -35,7 +36,7 @@ export default function Navbar() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-18 py-4">
+      <div className="max-w-6xl mx-auto px-6 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between h-18 py-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-10 h-10 flex-shrink-0">
@@ -74,10 +75,11 @@ export default function Navbar() {
               <span className="relative z-10">{l.label}</span>
             </Link>
           ))}
-          <Link href="/iletisim" className="ml-4 btn-gold px-5 py-2.5 rounded-full text-sm">
-            Teklif Al
-          </Link>
         </nav>
+
+        <ShinyButton href="/iletisim" className="hidden md:inline-flex justify-self-end px-5 py-2.5 text-sm">
+          Teklif Al
+        </ShinyButton>
 
         {/* Mobile toggle */}
         <button
@@ -142,13 +144,13 @@ export default function Navbar() {
                 transition={{ delay: links.length * 0.06 }}
                 className="mt-2"
               >
-                <Link
+                <ShinyButton
                   href="/iletisim"
                   onClick={() => setOpen(false)}
-                  className="btn-gold block text-center px-5 py-3 rounded-full text-sm"
+                  className="block text-center px-5 py-3 text-sm"
                 >
                   Ücretsiz Teklif Al
-                </Link>
+                </ShinyButton>
               </motion.div>
             </div>
           </motion.nav>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { fadeUp, stagger } from "@/lib/animations";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 
 const contactItems = [
   {
@@ -29,6 +30,8 @@ export default function IletisimPage() {
     mesaj: "",
   });
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -36,9 +39,30 @@ export default function IletisimPage() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSent(true);
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+          name:    form.ad,
+          phone:   form.telefon,
+          email:   form.email,
+          subject: `Teklif Talebi: ${form.konu}`,
+          message: form.mesaj,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setSent(true);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   const inputCls =
@@ -106,7 +130,7 @@ export default function IletisimPage() {
             {/* Google Maps */}
             <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden border border-white/[0.08]">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6229.301723751549!2d39.21587004426147!3d38.679891237084895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4076c07b14b994ff%3A0x54b21f05baebacb8!2s%C3%96nal%20Sigorta!5e0!3m2!1str!2str!4v1780947786855!5m2!1str!2str"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231.51161886023905!2d39.22180649398352!3d38.67562209533738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4076c07b42f149d3%3A0x3b5fe9e56f006485!2sRay%20Sigorta!5e0!3m2!1str!2str!4v1781011711090!5m2!1str!2str"
                 width="100%"
                 height="280"
                 style={{ border: 0, display: "block", filter: "invert(0.9) hue-rotate(180deg) saturate(0.8)" }}
@@ -237,9 +261,14 @@ export default function IletisimPage() {
                 </motion.div>
 
                 <motion.div variants={fadeUp} className="pt-2">
-                  <button type="submit" className="btn-gold w-full py-4 rounded-full text-sm font-bold">
-                    Gönder →
-                  </button>
+                  <ShinyButton type="submit" disabled={loading} className="w-full py-4 text-sm font-bold">
+                    {loading ? "Gönderiliyor…" : "Gönder →"}
+                  </ShinyButton>
+                  {error && (
+                    <p className="text-red-400/80 text-xs text-center mt-3">
+                      Bir hata oluştu. Lütfen tekrar deneyin veya bizi arayın.
+                    </p>
+                  )}
                   <p className="text-xs text-white/20 text-center mt-4">
                     * zorunlu alanlar. Bilgileriniz üçüncü taraflarla paylaşılmaz.
                   </p>

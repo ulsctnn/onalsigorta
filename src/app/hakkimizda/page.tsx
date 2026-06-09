@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { fadeUp, stagger } from "@/lib/animations";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 
 const values = [
   { num: "01", title: "Güvenilirlik", desc: "Yarım asrı aşkın kesintisiz hizmetimiz, güvenin en güçlü kanıtıdır." },
@@ -186,9 +187,9 @@ export default function HakkimizdaPage() {
             Nuri Önal&apos;ın 1975&apos;te kurduğu bu köklü acenteyle sigorta ihtiyaçlarınızı güvenle çözün.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/iletisim" className="btn-gold inline-block px-10 py-4 rounded-full text-sm">
+            <ShinyButton href="/iletisim" className="px-10 py-4 text-sm">
               İletişime Geçin →
-            </Link>
+            </ShinyButton>
             <Link href="/hizmetler" className="btn-ghost inline-block px-10 py-4 rounded-full text-sm">
               Hizmetlerimiz
             </Link>

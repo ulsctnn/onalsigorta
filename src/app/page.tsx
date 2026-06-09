@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { fadeUp, stagger } from "@/lib/animations";
 import { services } from "@/lib/services";
 import Partners from "@/components/Partners";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 
 const stats = [
   { value: "1975", label: "Kuruluş Yılı" },
@@ -40,7 +41,7 @@ export default function HomePage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 py-32">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden px-6">
         <div className="absolute inset-0 glow-top pointer-events-none" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#C9A84C]/[0.06] blur-[120px] pointer-events-none" />
         <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] rounded-full bg-white/[0.02] blur-[80px] pointer-events-none" />
@@ -94,9 +95,9 @@ export default function HomePage() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link href="/iletisim" className="btn-gold px-8 py-4 rounded-full text-base">
+            <ShinyButton href="/iletisim" className="px-8 py-4 text-base" filled>
               Ücretsiz Teklif Al →
-            </Link>
+            </ShinyButton>
             <Link href="/hizmetler" className="btn-ghost px-8 py-4 rounded-full text-base">
               Hizmetleri Keşfet
             </Link>
@@ -189,14 +190,14 @@ export default function HomePage() {
             viewport={{ once: true, margin: "-60px" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
-            {services.map((s) => (
+            {services.slice(0, 3).map((s) => (
               <motion.div key={s.slug} variants={fadeUp}>
                 <Link
                   href={`/hizmetler/${s.slug}`}
                   className="group block glass rounded-2xl p-7 hover:border-[#C9A84C]/20 transition-colors duration-500 cursor-pointer h-full"
                 >
-                  <div className="text-gold/50 text-2xl font-mono mb-5 group-hover:text-gold transition-colors duration-300">
-                    {s.icon}
+                  <div className="mb-5">
+                    <s.icon size={22} className="text-gold/50 group-hover:text-gold transition-colors duration-300" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-white font-semibold text-lg mb-2 group-hover:text-gold-light transition-colors duration-300">
                     {s.title}
@@ -246,9 +247,9 @@ export default function HomePage() {
               1975&apos;ten bu yana Elazığ&apos;da hizmet veren Önal Sigorta, bağımsız acente yapısıyla Türkiye&apos;nin 81 iline ulaşmaktadır. Nuri Önal&apos;ın kurduğu bu köklü acentede, sektördeki onlarca şirketi değerlendirerek size en doğru ve uygun fiyatlı poliçeyi sunuyoruz.
             </motion.p>
             <motion.div variants={fadeUp}>
-              <Link href="/iletisim" className="btn-gold inline-block px-8 py-4 rounded-full text-sm">
+              <ShinyButton href="/iletisim" className="px-8 py-4 text-sm">
                 Hemen Teklif Alın →
-              </Link>
+              </ShinyButton>
             </motion.div>
           </motion.div>
 
@@ -300,9 +301,9 @@ export default function HomePage() {
                 Uzman danışmanlarımız Elazığ ve Türkiye&apos;nin her yerinden müşterimize en uygun sigorta çözümünü bulmaya hazır.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/iletisim" className="btn-gold inline-block px-10 py-4 rounded-full text-base">
+                <ShinyButton href="/iletisim" className="px-10 py-4 text-base">
                   Bize Ulaşın →
-                </Link>
+                </ShinyButton>
                 <a href="tel:+904242181261" className="btn-ghost inline-block px-10 py-4 rounded-full text-base">
                   ☎ 0 424 218 12 61
                 </a>

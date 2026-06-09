@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { motion } from "motion/react";
+import { ShinyButton } from "@/components/ui/ShinyButton";
 import { fadeUp, stagger } from "@/lib/animations";
 import { services, getServiceBySlug } from "@/lib/services";
 import { use } from "react";
@@ -46,8 +47,8 @@ export default function ServiceDetailPage({
             transition={{ duration: 0.5, delay: 0.05 }}
             className="flex items-center gap-4 mb-6"
           >
-            <div className="w-14 h-14 glass-gold rounded-2xl flex items-center justify-center text-gold font-mono text-2xl flex-shrink-0">
-              {service.icon}
+            <div className="w-14 h-14 glass-gold rounded-2xl flex items-center justify-center flex-shrink-0">
+              <service.icon size={24} className="text-gold" strokeWidth={1.5} />
             </div>
             <p className="text-gold text-xs tracking-[0.25em] uppercase">Sigorta Ürünü</p>
           </motion.div>
@@ -116,9 +117,9 @@ export default function ServiceDetailPage({
                 <strong className="text-gold">{service.title}</strong> için size özel teklif almak ücretsiz ve bağlayıcı değildir.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/iletisim" className="btn-gold px-6 py-3 rounded-full text-sm text-center">
+                <ShinyButton href="/iletisim" className="px-6 py-3 text-sm">
                   Teklif Al →
-                </Link>
+                </ShinyButton>
                 <a
                   href="tel:+904242181261"
                   className="btn-ghost px-6 py-3 rounded-full text-sm text-center"
@@ -161,8 +162,8 @@ export default function ServiceDetailPage({
                   href={`/hizmetler/${s.slug}`}
                   className="group block glass rounded-xl p-5 hover:border-[#C9A84C]/25 transition-all duration-500"
                 >
-                  <div className="text-gold/50 font-mono text-lg mb-3 group-hover:text-gold transition-colors">
-                    {s.icon}
+                  <div className="mb-3">
+                    <s.icon size={18} className="text-gold/50 group-hover:text-gold transition-colors" strokeWidth={1.5} />
                   </div>
                   <div className="font-semibold text-sm text-white mb-1 group-hover:text-gold-light transition-colors">
                     {s.title}
