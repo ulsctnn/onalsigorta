@@ -10,14 +10,16 @@ const contactItems = [
     icon: "◎",
     label: "Adres",
     value: "Şehit İlhanlar Cad. Şedele Apt. No: 4/4\nElazığ Merkez",
+    href: null,
   },
-  { icon: "☎", label: "Telefon", value: "0 424 218 12 61" },
-  { icon: "☏", label: "Mobil", value: "0 530 322 00 23" },
-  { icon: "✉", label: "E-posta", value: "necakay23@hotmail.com" },
+  { icon: "☎", label: "Telefon", value: "0 424 218 12 61", href: "tel:+904242181261" },
+  { icon: "☏", label: "Mobil", value: "0 530 322 00 23", href: "tel:+905303220023" },
+  { icon: "✉", label: "E-posta", value: "necakay23@hotmail.com", href: "mailto:necakay23@hotmail.com" },
   {
     icon: "◷",
     label: "Çalışma Saatleri",
     value: "Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00",
+    href: null,
   },
 ];
 
@@ -119,9 +121,18 @@ export default function IletisimPage() {
                   </div>
                   <div>
                     <div className="text-white/30 text-xs uppercase tracking-wider mb-1">{item.label}</div>
-                    <div className="text-white/70 text-sm leading-relaxed whitespace-pre-line group-hover:text-white transition-colors">
-                      {item.value}
-                    </div>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="text-white/70 text-sm leading-relaxed whitespace-pre-line group-hover:text-white hover:text-gold transition-colors"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <div className="text-white/70 text-sm leading-relaxed whitespace-pre-line group-hover:text-white transition-colors">
+                        {item.value}
+                      </div>
+                    )}
                   </div>
                 </motion.li>
               ))}

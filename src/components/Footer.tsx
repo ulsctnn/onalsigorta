@@ -120,14 +120,15 @@ export default function Footer() {
             © {new Date().getFullYear()} Önal Sigorta. Tüm hakları saklıdır. — Elazığ, 1975
           </p>
           <div className="flex gap-6">
-            {["Gizlilik Politikası", "Çerez Politikası", "KVKK"].map((t) => (
-              <span
-                key={t}
-                className="text-white/20 text-xs hover:text-white/50 cursor-pointer transition-colors"
-              >
-                {t}
-              </span>
-            ))}
+            <Link href="/gizlilik-politikasi" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+              Gizlilik Politikası
+            </Link>
+            <Link href="/cerez-politikasi" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+              Çerez Politikası
+            </Link>
+            <Link href="/kvkk" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+              KVKK
+            </Link>
           </div>
         </div>
       </div>
