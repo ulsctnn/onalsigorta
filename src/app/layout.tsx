@@ -20,7 +20,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.onalsigorta.com
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Elazığ Sigorta | Önal Sigorta — 1975'ten Bu Yana",
+    default: "Önal Sigorta — 1975'ten Bu Yana",
     template: "%s | Önal Sigorta",
   },
   description:
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Elazığ Sigorta | Önal Sigorta — 1975'ten Bu Yana",
+    title: "Önal Sigorta — 1975'ten Bu Yana",
     description:
       "Elazığ'ın en köklü sigorta acentesi. Trafik, kasko, konut, sağlık, DASK ve daha fazlası. 50 yıllık deneyim, 81 ile hizmet.",
     url: siteUrl,
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Elazığ Sigorta | Önal Sigorta",
+    title: "Önal Sigorta — 1975'ten Bu Yana",
     description:
       "Elazığ'ın en köklü sigorta acentesi. 1975'ten bu yana trafik, kasko, konut, sağlık ve DASK hizmetleri.",
     images: [`${siteUrl}/logo.png`],
